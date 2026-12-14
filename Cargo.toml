@@ -1,0 +1,33 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/oracle_logic",
+    "contracts/mock_feed",
+    "contracts/price_guard",
+    "contracts/health_check",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Brief Factory <200993260+BriefFactory@users.noreply.github.com>"]
+repository = "https://github.com/BriefFactory/stellar-price-guard"
+
+[workspace.dependencies]
+soroban-sdk = "30.0.0"
+oracle_logic = { path = "crates/oracle_logic" }
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+debug = 0
+strip = "symbols"
+debug-assertions = false
+panic = "abort"
+codegen-units = 1
+lto = true
+
+[profile.release-with-logs]
+inherits = "release"
+debug-assertions = true
