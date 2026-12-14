@@ -1,0 +1,22 @@
+[package]
+name = "price_guard"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+soroban-sdk = { workspace = true, features = ["alloc"] }
+oracle_logic = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils", "alloc"] }
+proptest = "1.6"
+oracle_logic = { workspace = true }
+mock_feed = { path = "../mock_feed" }
+
+[package.metadata.stellar]
+contract = true
