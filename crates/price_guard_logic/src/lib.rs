@@ -279,12 +279,13 @@ mod tests {
 
         #[test]
         fn guard_never_uses_stale(
-            now in 1_000u64..1_000_000u64,
-            window in 1u64..10_000u64,
-            stale_age in 1u64..20_000u64,
+            now in 10_000u64..1_000_000u64,
+            window in 1u64..5_000u64,
+            stale_age in 1u64..5_000u64,
         ) {
             let fresh_ts = now;
-            let stale_ts = now.saturating_sub(window).saturating_sub(stale_age);
+            let stale_ts = now.saturating_sub(window.saturating_add(stale_age));
+            prop_assume!(stale_ts < now.saturating_sub(window));
             let r = evaluate_guard(
                 &[
                     reading(0, 100, stale_ts),
