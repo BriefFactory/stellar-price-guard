@@ -286,7 +286,7 @@ mod tests {
     use super::*;
     use mock_feed::{MockFeed, MockFeedClient};
     use oracle_logic::{guard_price, median, FeedSample};
-    use soroban_sdk::{testutils::Address as _, testutils::Ledger as _, Env};
+    use soroban_sdk::{symbol_short, testutils::Address as _, testutils::Ledger as _, Env};
 
     #[test]
     fn property_median_matches_oracle_logic() {
