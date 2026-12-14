@@ -1,0 +1,9 @@
+[package]
+name = "price_guard_logic"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+
+[dev-dependencies]
+proptest = "1.6"
