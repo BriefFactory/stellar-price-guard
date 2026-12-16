@@ -84,7 +84,7 @@ The deployed mock was never initialized. Calling `last_price` on `MOCK_FEED_ID` 
 
 - Contract WASM is built without Stellar CLI `additional-libs` post-optimization in this environment (larger WASM, same behavior).
 - Feed list is set at `init` time; only staleness and outlier parameters update via `update_params`. No `add_feed` admin hook yet.
-- Health check valuation is a single-asset teaching example: collateral and debt are scaled with the same BTC/USD guarded price, not separate borrow and collateral oracles. Because both amounts get multiplied by the BTC/USD price, the health check only gives a correct ratio when collateral and debt are both BTC amounts. The sample in `demo/run-demo.sh` passes a debt of 2 BTC (20000000000000 at 14 decimals), not a USD amount, so it comes back undercollateralized. The comment above that call in the script calls it 20k USD, which does not match.
+- Health check valuation is a single-asset teaching example: collateral and debt are scaled with the same BTC/USD guarded price, not separate borrow and collateral oracles. Because both amounts get multiplied by the BTC/USD price, the health check only gives a correct ratio when collateral and debt are both BTC amounts. The sample in `demo/run-demo.sh` passes a debt of 2 BTC (20000000000000 at 14 decimals), not a USD amount, so it comes back undercollateralized.
 - RedStone write timestamps are in milliseconds and are converted to seconds before staleness checks.
 - At most 16 feeds per guard (`price_guard_logic::MAX_FEEDS`).
 - Chainlink and RedStone invocations that return contract errors are treated as missing reads (reason code `3`), not as aborts.
