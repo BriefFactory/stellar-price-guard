@@ -13,20 +13,24 @@ Lending and DeFi apps on Stellar that should not trust a single oracle. Pools, C
 - Returns `used_feed_labels` and a `rejected` list with reason codes: `1` stale, `2` outlier, `3` missing or failed read.
 - `health_check` consumer calls the guard and flags positions where debt exceeds the collateral value at the liquidation threshold.
 
-## Prerequisites
+## How to run
+
+### Prerequisites
 
 - Rust stable and `rustup target add wasm32v1-none`
 - [Stellar CLI 30.0.1](https://developers.stellar.org/docs/networks/software-versions) (Protocol 30 Bell; Soroban SDK 30.0.0)
 - A funded testnet account. Set `STELLAR_SOURCE_ACCOUNT` to your identity name (no secret files in the repo).
 
-## Build and test
+Environment variables, both optional: `STELLAR_SOURCE_ACCOUNT` is the CLI identity name (default `brief-factory`), and `STELLAR_NETWORK` is the network (default `testnet`). Read-only calls with `--send no` need no key; any funded testnet address works as `--source`.
+
+### Build and test
 
 ```bash
 stellar contract build
 cargo test
 ```
 
-## Deploy and demo (testnet)
+### Deploy and demo (testnet)
 
 ```bash
 ./scripts/deploy-testnet.sh
@@ -74,11 +78,13 @@ Explorer links use the form `https://stellar.expert/explorer/testnet/tx/<hash>`.
 
 `mock_feed` is deployed as a documented stand-in with the same `last_price` shape as a simple oracle. The default guard configuration uses live Reflector, RedStone, and Chainlink feeds only. Point a `FeedConfig` with `kind` `Mock` at `MOCK_FEED_ID` if you need a controlled price for integration tests.
 
+The deployed mock was never initialized. Calling `last_price` on `MOCK_FEED_ID` returns contract error 1 (NotInitialized) until someone calls `init` and `set_snapshot` on it.
+
 ## Known limitations
 
 - Contract WASM is built without Stellar CLI `additional-libs` post-optimization in this environment (larger WASM, same behavior).
 - Feed list is set at `init` time; only staleness and outlier parameters update via `update_params`. No `add_feed` admin hook yet.
-- Health check valuation is a single-asset teaching example: collateral and debt are scaled with the same BTC/USD guarded price, not separate borrow and collateral oracles.
+- Health check valuation is a single-asset teaching example: collateral and debt are scaled with the same BTC/USD guarded price, not separate borrow and collateral oracles. Because both amounts get multiplied by the BTC/USD price, the health check only gives a correct ratio when collateral and debt are both BTC amounts. The sample in `demo/run-demo.sh` passes a debt of 2 BTC (20000000000000 at 14 decimals), not a USD amount, so it comes back undercollateralized. The comment above that call in the script calls it 20k USD, which does not match.
 - RedStone write timestamps are in milliseconds and are converted to seconds before staleness checks.
 - At most 16 feeds per guard (`price_guard_logic::MAX_FEEDS`).
 - Chainlink and RedStone invocations that return contract errors are treated as missing reads (reason code `3`), not as aborts.
