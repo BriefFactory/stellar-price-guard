@@ -24,7 +24,7 @@ GUARD_TX=$(stellar contract invoke \
 echo "$GUARD_TX"
 
 echo ""
-echo "Collateral health sample (1 BTC collateral, 2 BTC debt, 14 decimals)"
+echo "Collateral health sample (0.1 BTC collateral, 2 BTC debt)"
 HEALTH_TX=$(stellar contract invoke \
   --id "$HEALTH_CHECK_ID" \
   --source "$SOURCE" \
